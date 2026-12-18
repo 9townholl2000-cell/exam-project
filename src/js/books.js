@@ -67,7 +67,6 @@ function renderRow(id, book) {
   editBtn.addEventListener("click", async () => {
     const inputs = row.querySelectorAll("input");
 
-    // первый клик превращает ячейки в поля ввода, второй (✓) сохраняет
     if (inputs.length === 0) {
       cells.forEach((cell, i) => {
         const input = document.createElement("input");
