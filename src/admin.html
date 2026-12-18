@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Книги — Библиотека</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="./css/input.css" />
+  <script type="module" src="./js/auth.js"></script>
+  <script type="module" src="./js/books.js"></script>
+</head>
+
+<body class="min-h-screen bg-bg font-main text-text px-4 py-12">
+
+  <main class="max-w-4xl mx-auto p-8 bg-surface border border-accent rounded-lg">
+    <div class="flex items-center justify-between mb-8">
+      <h1 class="text-[1.75rem] font-bold">Управление книгами</h1>
+      <button class="h-10 px-4 text-sm font-semibold text-primary border border-primary rounded-lg cursor-pointer
+                hover:bg-primary/10
+                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" type="button"
+        id="logout-btn">
+        Выйти
+      </button>
+    </div>
+
+    <form class="grid grid-cols-1 sm:grid-cols-5 gap-2 mb-6" id="book-form">
+      <label class="sr-only" for="title">Название</label>
+      <input class="h-12 px-4 bg-surface border border-accent rounded-lg sm:col-span-2
+                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" type="text"
+        id="title" name="title" placeholder="Название" required />
+      <label class="sr-only" for="author">Автор</label>
+      <input class="h-12 px-4 bg-surface border border-accent rounded-lg
+                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" type="text"
+        id="author" name="author" placeholder="Автор" required />
+      <label class="sr-only" for="year">Год</label>
+      <input class="h-12 px-4 bg-surface border border-accent rounded-lg
+                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" type="number"
+        id="year" name="year" placeholder="Год" min="0" max="2100" required />
+      <label class="sr-only" for="genre">Жанр</label>
+      <input class="h-12 px-4 bg-surface border border-accent rounded-lg
+                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" type="text"
+        id="genre" name="genre" placeholder="Жанр" required />
+      <button class="h-12 font-semibold uppercase text-surface bg-primary rounded-lg cursor-pointer sm:col-span-5
+                hover:brightness-90 disabled:opacity-60 disabled:cursor-not-allowed
+                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" type="submit">
+        Добавить книгу
+      </button>
+    </form>
+
+    <p class="hidden mb-4 px-3 py-2 text-sm font-semibold text-danger bg-danger/10 border border-danger rounded-lg"
+      id="books-message" role="alert"></p>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm border-collapse">
+        <thead>
+          <tr class="text-left border-b border-accent">
+            <th class="py-2 pr-2">Название</th>
+            <th class="py-2 pr-2">Автор</th>
+            <th class="py-2 pr-2">Год</th>
+            <th class="py-2 pr-2">Жанр</th>
+            <th class="py-2 w-40">Действия</th>
+          </tr>
+        </thead>
+        <tbody id="books-table"></tbody>
+      </table>
+    </div>
+  </main>
+</body>
+
+</html>
